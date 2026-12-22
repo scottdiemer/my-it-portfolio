@@ -1,8 +1,9 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import Link from "next/link";
 import Script from "next/script";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -47,14 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about/" },
-  { name: "Experience", href: "/experience/" },
-  { name: "Insights", href: "/insights/" },
-  { name: "Contact", href: "/contact/" },
-];
-
 export default function RootLayout({
   children,
 }: {
@@ -67,6 +60,7 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable}`}
     >
       <body className="min-h-screen flex flex-col">
+        {/* Production Analytics */}
         {process.env.NODE_ENV === "production" && (
           <Script
             src="https://cloud.umami.is/script.js"
@@ -75,6 +69,7 @@ export default function RootLayout({
           />
         )}
 
+        {/* Accessibility */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4"
@@ -82,112 +77,13 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        {/* Header */}
-        <header className="sticky top-0 z-40 border-b border-forest/10 bg-white/95 backdrop-blur">
-          <div className="site-container flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
-            <Link href="/" className="group">
-              <div className="font-display text-2xl font-bold text-forest">
-                Scott Diemer
-              </div>
+        <Header />
 
-              <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-sage">
-                Pet Industry Professional
-              </div>
-            </Link>
-
-            <nav
-              aria-label="Main navigation"
-              className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-charcoal"
-            >
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="hover:text-sage"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </header>
-
-        {/* Main content */}
         <main id="main-content" className="flex-grow">
           {children}
         </main>
 
-        {/* Footer */}
-        <footer className="bg-forest text-white">
-          <div className="site-container py-12">
-            <div className="grid gap-8 md:grid-cols-3">
-              <div>
-                <div className="font-display text-2xl font-semibold">
-                  Scott Diemer
-                </div>
-
-                <p className="mt-2 text-sm text-white/70">
-                  Pet Industry Professional
-                </p>
-
-                <p className="mt-1 text-sm text-white/70">Central Florida</p>
-              </div>
-
-              <div>
-                <div className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold">
-                  Explore
-                </div>
-
-                <div className="flex flex-col gap-2 text-sm text-white/80">
-                  <Link href="/about/" className="hover:text-white">
-                    About Me
-                  </Link>
-
-                  <Link href="/experience/" className="hover:text-white">
-                    Industry Experience
-                  </Link>
-
-                  <Link href="/insights/" className="hover:text-white">
-                    Industry Insights
-                  </Link>
-
-                  <Link href="/technology/" className="hover:text-white">
-                    Technology
-                  </Link>
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold">
-                  Connect
-                </div>
-
-                <div className="flex flex-col gap-2 text-sm text-white/80">
-                  <a
-                    href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    LinkedIn
-                  </a>
-
-                  <a
-                    href="mailto:scott@scottdiemer.com"
-                    className="hover:text-white"
-                  >
-                    Email Me
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-white/20 pt-6 text-xs text-white/60">
-              &copy; {new Date().getFullYear()} Scott Diemer. All rights
-              reserved.
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
