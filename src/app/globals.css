@@ -1,3 +1,79 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-cream text-charcoal;
+  }
+
+  body {
+    @apply antialiased font-sans leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-forest font-semibold;
+  }
+
+  a,
+  button {
+    @apply transition-colors duration-200;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-sage;
+  }
+
+  ::selection {
+    @apply bg-forest text-white;
+  }
+
+  section[id] {
+    scroll-margin-top: 8rem;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-20;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-sage;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+    rounded-md bg-forest px-6 py-3
+    text-sm font-semibold text-white hover:bg-sage;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+    rounded-md border border-forest px-6 py-3
+    text-sm font-semibold text-forest
+    hover:bg-forest hover:text-white;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
