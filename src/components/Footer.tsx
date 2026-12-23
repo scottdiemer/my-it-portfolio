@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-forest text-white">
+    <footer className="border-t boarder-white/15 bg-forest text-white">
       <div className="site-container py-8 md:py-12">
         <div className="grid gap-6 md:grid-cols-3 md:gap-8">
           {/* Branding */}
