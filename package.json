@@ -12,7 +12,6 @@
     "@tailwindcss/typography": "^0.5.20",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.95.0",
-    "marked": "^12.0.1",
     "next": "^16.2.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -23,6 +22,9 @@
   "overrides": {
     "next": {
       "postcss": "^8.5.10"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
     }
   },
   "devDependencies": {
