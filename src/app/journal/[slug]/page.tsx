@@ -61,7 +61,7 @@ export default async function JournalPostPage({ params }: Props) {
              
              {/* INLINE CODE STYLE */}
              prose-code:font-mono prose-code:bg-slate-900 prose-code:text-blue-400 
-             prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm"
+             prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-sm prose-code:text-sm"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 

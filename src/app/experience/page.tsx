@@ -208,7 +208,7 @@ export default function ExperiencePage() {
 
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
             <figure>
-              <div className="relative aspect-[3/2] overflow-hidden rounded-xl shadow-md">
+              <div className="relative aspect-3/2 overflow-hidden rounded-xl shadow-md">
                 <Image
                   src="/images/case-studies/brand-development.webp"
                   alt="Illustrative premium dog food merchandising in an independent pet store"
@@ -436,8 +436,8 @@ export default function ExperiencePage() {
               </div>
             </div>
 
-            <figure className="order-first lg:order-none">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-xl shadow-md">
+            <figure className="order-first lg:order-0">
+              <div className="relative aspect-3/2 overflow-hidden rounded-xl shadow-md">
                 <Image
                   src="/images/case-studies/distribution-relationships.webp"
                   alt="Illustrative discussion between a pet industry sales representative and an independent retailer"
@@ -481,7 +481,7 @@ export default function ExperiencePage() {
           </h2>
 
           <figure className="mt-8">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl shadow-md">
+            <div className="relative aspect-video overflow-hidden rounded-xl shadow-md">
               <Image
                 src="/images/case-studies/category-development.webp"
                 alt="Illustrative independent pet store wall with extensive dog toy and accessory merchandising"

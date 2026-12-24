@@ -77,7 +77,7 @@ export default function JournalArchiveClient({
                 {post.category.map((c) => (
                   <span
                     key={c}
-                    className="text-[10px] font-mono uppercase tracking-wider text-blue-400 bg-blue-950/40 border border-blue-900/50 px-2 py-0.5 rounded"
+                    className="text-[10px] font-mono uppercase tracking-wider text-blue-400 bg-blue-950/40 border border-blue-900/50 px-2 py-0.5 rounded-sm"
                   >
                     {c}
                   </span>

@@ -1,6 +1,60 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-forest: #203c35;
+  --color-sage: #42634e;
+  --color-cream: #f1efe7;
+  --color-charcoal: #292d30;
+  --color-gold: #c5a46d;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility site-container {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+}
+
+@utility section-padding {
+  @apply py-12 md:py-20;
+}
+
+@utility section-label {
+  @apply text-xs font-semibold uppercase tracking-widest text-sage;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center
+    rounded-md bg-forest px-6 py-3
+    text-sm font-semibold text-white hover:bg-sage;
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center
+    rounded-md border border-forest px-6 py-3
+    text-sm font-semibold text-forest
+    hover:bg-forest hover:text-white;
+}
 
 @layer base {
   html {
@@ -24,7 +78,7 @@
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-sage;
+    @apply outline-solid outline-2 outline-offset-4 outline-sage;
   }
 
   ::selection {
@@ -33,33 +87,6 @@
 
   section[id] {
     scroll-margin-top: 8rem;
-  }
-}
-
-@layer components {
-  .site-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
-  }
-
-  .section-padding {
-    @apply py-12 md:py-20;
-  }
-
-  .section-label {
-    @apply text-xs font-semibold uppercase tracking-widest text-sage;
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center justify-center
-    rounded-md bg-forest px-6 py-3
-    text-sm font-semibold text-white hover:bg-sage;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center
-    rounded-md border border-forest px-6 py-3
-    text-sm font-semibold text-forest
-    hover:bg-forest hover:text-white;
   }
 }
 

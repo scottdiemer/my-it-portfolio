@@ -79,7 +79,7 @@ export default function RootLayout({
 
         <Header />
 
-        <main id="main-content" className="flex-grow">
+        <main id="main-content" className="grow">
           {children}
         </main>
 

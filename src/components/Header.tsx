@@ -45,7 +45,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-forest/10 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-forest/10 bg-white/95 backdrop-blur-sm">
       <div className="site-container flex items-center justify-between gap-4 py-3 md:py-5">
         {/* Branding */}
         <Link href="/" className="group" onClick={() => setMenuOpen(false)}>

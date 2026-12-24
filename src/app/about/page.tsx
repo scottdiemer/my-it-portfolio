@@ -104,7 +104,7 @@ export default function AboutPage() {
           </div>
 
           <figure>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-xl shadow-md">
+            <div className="relative aspect-3/2 overflow-hidden rounded-xl shadow-md">
               <Image
                 src="/images/industry/animal-feed-warehouse.webp"
                 alt="Illustrative independent animal feed warehouse with equine and livestock feed stacked on pallets"
@@ -266,7 +266,7 @@ export default function AboutPage() {
       <section className="bg-white py-9 sm:py-12 md:py-16">
         <div className="site-container grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <figure className="mx-auto w-full max-w-sm">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl border-2 border-gold shadow-md">
+            <div className="relative aspect-4/5 overflow-hidden rounded-xl border-2 border-gold shadow-md">
               <Image
                 src="/images/personal/scott-and-summer.webp"
                 alt="Portrait of Scott Diemer with his Boston Terrier, Summer"

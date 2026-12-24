@@ -114,7 +114,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-[5/4] w-full max-w-lg overflow-hidden rounded-xl border-2 border-gold shadow-xl">
+          <div className="relative mx-auto aspect-5/4 w-full max-w-lg overflow-hidden rounded-xl border-2 border-gold shadow-xl">
             <Image
               src="/images/personal/scott-portrait.webp"
               alt="Scott Diemer, pet industry professional based in Central Florida"
@@ -160,7 +160,7 @@ export default function HomePage() {
       {/* Professional Introduction */}
       <section className="bg-white py-12 md:py-16">
         <div className="site-container grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-xl shadow-md">
+          <div className="relative aspect-3/2 overflow-hidden rounded-xl shadow-md">
             <Image
               src="/images/industry/independent-pet-retail.webp"
               alt="Illustrative independent pet specialty retailer with organized pet food shelves, treats and accessories"
@@ -281,7 +281,7 @@ export default function HomePage() {
 
                 <h3 className="mt-3 text-2xl leading-snug">{study.title}</h3>
 
-                <p className="mt-4 flex-grow text-sm leading-relaxed text-charcoal/80">
+                <p className="mt-4 grow text-sm leading-relaxed text-charcoal/80">
                   {study.description}
                 </p>
 
