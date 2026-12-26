@@ -1,10 +1,11 @@
 ---
-
 title: "The Value of Reliable Sales Representation"
 date: "2026-12-24"
 category: "Industry Relationships"
 summary: "Competitive pricing may earn an initial order, but consistency, communication and meaningful relationships are what help sales representatives earn long-term business."
 featured: true
+image: "/images/insights/reliable-sales-representation.webp"
+imageAlt: "Illustrative meeting between a pet food sales representative and an independent retailer."
 ---
 
 Throughout my career in independent pet retail, I've worked with many sales representatives from manufacturers and distributors. One of the most important qualities I've come to appreciate is reliability.
