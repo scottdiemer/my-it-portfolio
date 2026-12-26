@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import { normalizeArticleCategory } from "./article-categories.mjs";
 
 import type {
   Article,
@@ -153,13 +154,20 @@ function resolveDate(value: unknown, slug: string): string {
 // Preserve multiple categories and remove duplicates.
 function normalizeCategories(
   value: unknown,
-  defaultCategory: string,
+  config: ArticleCollectionConfig,
 ): string[] {
   const categories = Array.isArray(value)
     ? value.map(normalizeString).filter(Boolean)
     : [normalizeString(value)].filter(Boolean);
 
-  return categories.length > 0 ? [...new Set(categories)] : [defaultCategory];
+  const normalized = categories.map(
+    (category) =>
+      normalizeArticleCategory(config.collection, category).category,
+  );
+
+  return normalized.length > 0
+    ? [...new Set(normalized)]
+    : [config.defaultCategory];
 }
 
 function normalizeBoolean(value: unknown): boolean {
@@ -310,7 +318,7 @@ function readArticle(slug: string, config: ArticleCollectionConfig) {
 
   const categories = normalizeCategories(
     getValue(normalized, "category", "categories", "topic"),
-    config.defaultCategory,
+    config,
   );
 
   const summary = normalizeSummary(

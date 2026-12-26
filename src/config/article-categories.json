@@ -1,0 +1,53 @@
+{
+  "journal": {
+    "System Administration": [
+      "Systems Administration",
+      "Systems Administatrion",
+      "IT / Server Administration",
+      "Server Administration",
+      "Sysadmin"
+    ],
+    "IT Fundamentals & Learning": [
+      "Learning Journal",
+      "learning-journal",
+      "Learning Path",
+      "Notes",
+      "Fundamentals",
+      "IT Fundamentals"
+    ],
+    "IT Support": [
+      "IT Support Certification",
+      "Technical Support",
+      "Help Desk",
+      "Helpdesk"
+    ],
+    "Troubleshooting": ["CUPS", "Ghostscript", "Diagnostics", "Printing"],
+    "Email Infrastructure & Security": [
+      "Email Infrastructure",
+      "Mail Security",
+      "Email Security",
+      "Mail Server",
+      "Email Server"
+    ],
+    "Web Infrastructure": ["Nginx", "Web Server", "Web Servers", "Web Hosting"],
+    "Automation": [],
+    "Docker": [],
+    "Linux": [],
+    "Networking": [],
+    "osTicket": [],
+    "PostgreSQL": [],
+    "PowerShell": [],
+    "Professional Development": [],
+    "Software": [],
+    "Windows": [],
+    "Uncategorized": []
+  },
+  "insights": {
+    "Brand Development": ["Brand Growth", "Brand Building"],
+    "Industry Relationships": [
+      "Business Relationships",
+      "Industry Partnerships"
+    ],
+    "Industry Insights": []
+  }
+}

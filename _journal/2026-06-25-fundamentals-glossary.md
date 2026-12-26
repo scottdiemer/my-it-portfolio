@@ -1,7 +1,7 @@
 ---
 "title": "Fundamentals Glossary"
 "date": "2026-06-25"
-"categories": ["Fundamentals"]
+"categories": ["IT Fundamentals & Learning"]
 "summary": "Glossary of Common Terms"
 "featured": false
 ---

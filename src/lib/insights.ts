@@ -8,6 +8,7 @@ import type {
 } from "@/types/article";
 
 const config: ArticleCollectionConfig = {
+  collection: "insights",
   directory: path.join(process.cwd(), "_insights"),
   defaultCategory: "Industry Insights",
   sanitizeHtml: true,

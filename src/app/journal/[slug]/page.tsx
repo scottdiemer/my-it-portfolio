@@ -1,78 +1,113 @@
-import { getPostBySlug, getJournalPosts } from "@/lib/markdown";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import fs from "fs";
-import path from "path";
+import { getJournalPosts, getPostBySlug } from "@/lib/markdown";
 
-interface Props {
-  params: Promise<{ slug: string }>;
+import ArticleHeader from "@/components/articles/ArticleHeader";
+import ArticleContent from "@/components/articles/ArticleContent";
+import AuthorCard from "@/components/articles/AuthorCard";
+import RelatedArticles from "@/components/articles/RelatedArticles";
+
+interface PageProps {
+  params: Promise<{
+    slug: string;
+  }>;
 }
 
-// Next.js 14 Static Generation Hook
-export async function generateStaticParams() {
-  // Adjust 'content/journal' to wherever your .md / .mdx files live in your project
-  const postsDirectory = path.join(process.cwd(), "_journal");
+export const dynamicParams = false;
 
-  if (!fs.existsSync(postsDirectory)) {
-    return [];
-  }
-
-  const filenames = fs.readdirSync(postsDirectory);
-
-  return filenames.map((filename) => ({
-    slug: filename.replace(/\.(md|mdx|json)$/, ""),
+export function generateStaticParams() {
+  return getJournalPosts().map((article) => ({
+    slug: article.slug,
   }));
 }
 
-export default async function JournalPostPage({ params }: Props) {
-  const resolvedParams = await params;
-  const slug = resolvedParams.slug;
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getPostBySlug(slug);
 
-  const post = getPostBySlug(slug);
+  if (!article) {
+    return {
+      title: "Article Not Found",
+    };
+  }
 
-  // Allow the placeholder or missing files to degrade gracefully to a 404 instead of crashing the site build
-  if (!post || slug === "placeholder") {
+  return {
+    title: article.title,
+    description: article.summary,
+    alternates: {
+      canonical: `/journal/${slug}/`,
+    },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.summary,
+      url: `/journal/${slug}/`,
+      publishedTime: article.date,
+      authors: ["Scott Diemer"],
+      ...(article.image
+        ? {
+            images: [
+              {
+                url: article.image,
+                alt: article.imageAlt ?? article.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: article.image ? "summary_large_image" : "summary",
+      title: article.title,
+      description: article.summary,
+      ...(article.image ? { images: [article.image] } : {}),
+    },
+  };
+}
+
+export default async function JournalArticlePage({ params }: PageProps) {
+  const { slug } = await params;
+  const article = getPostBySlug(slug);
+
+  if (!article) {
     notFound();
   }
 
+  const categoryMatchCount = (categories: string[]) =>
+    categories.filter((category) => article.categories.includes(category))
+      .length;
+
+  const relatedArticles = getJournalPosts()
+    .filter((item) => item.slug !== slug)
+    .sort(
+      (a, b) =>
+        categoryMatchCount(b.categories) - categoryMatchCount(a.categories),
+    )
+    .slice(0, 3);
+
   return (
-    <article className="max-w-3xl mx-auto px-4 py-16">
-      <header className="mb-8 border-b border-slate-900 pb-8">
-        <div className="flex gap-4 text-xs font-mono text-slate-500 mb-2">
-          <span>{post.date}</span>
-          <span>•</span>
-          <span className="text-blue-400 uppercase">{post.category}</span>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-          {post.title}
-        </h1>
-      </header>
-      {/* Styled Markdown Output */}
-      <div
-        className="prose prose-invert max-w-none text-slate-300 context-layout
-             
-             {/* FORCE ELEMENT GAP SPACING */}
-             [&>p]:mb-6 [&>p]:leading-relaxed
-             [&>h2]:mt-10 [&>h2]:mb-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:tracking-tight
-             [&>h3]:mt-8 [&>h3]:mb-3 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-white
-             
-             {/* FORCE LIST SPACING AND ALIGNMENT */}
-             [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-3
-             [&_li]:text-slate-300 [&_li]:leading-relaxed
-             
-             {/* INLINE CODE STYLE */}
-             prose-code:font-mono prose-code:bg-slate-900 prose-code:text-blue-400 
-             prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-sm prose-code:text-sm"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+    <>
+      <ArticleHeader
+        article={article}
+        basePath="/journal/"
+        backLabel="Back to Technical Journal"
       />
 
-      <div className="mt-12 pt-6 border-t border-slate-900">
-        <a
-          href="/"
-          className="text-sm font-mono text-blue-500 hover:text-blue-400"
-        >
-          &larr; Back to Dashboard
-        </a>
-      </div>
-    </article>
+      <ArticleContent article={article}>
+        <AuthorCard
+          biography="Pet industry professional with a longstanding interest in technology, Linux, web development, server administration and continuous learning."
+          profilePath="/technology/"
+          profileLabel="Explore My Technical Background"
+        />
+      </ArticleContent>
+
+      <RelatedArticles
+        articles={relatedArticles}
+        basePath="/journal/"
+        title="More Technical Journal Articles"
+        archiveLabel="View Full Technical Journal"
+      />
+    </>
   );
 }

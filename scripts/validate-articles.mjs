@@ -1,13 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { normalizeArticleCategory } from "../src/lib/article-categories.mjs";
 
 const collections = {
   insights: {
+    collection: "insights",
     directory: "_insights",
     defaultCategory: "Industry Insights",
   },
   journal: {
+    collection: "journal",
     directory: "_journal",
     defaultCategory: "Uncategorized",
   },
@@ -136,11 +139,11 @@ function normalizeBoolean(value) {
   return undefined;
 }
 
-function normalizeCategories(value, defaultCategory, warnings, errors) {
+function normalizeCategories(value, config, warnings, errors) {
   if (value === undefined || value === null) {
-    warnings.push(`Missing categories. Using "${defaultCategory}".`);
+    warnings.push(`Missing categories. Using "${config.defaultCategory}".`);
 
-    return [defaultCategory];
+    return [config.defaultCategory];
   }
 
   if (typeof value !== "string" && !Array.isArray(value)) {
@@ -156,25 +159,45 @@ function normalizeCategories(value, defaultCategory, warnings, errors) {
     return [];
   }
 
-  const categories = [
-    ...new Set(original.map(normalizeString).filter(Boolean)),
-  ];
-
   if (!Array.isArray(value)) {
     warnings.push("Convert category string to an array.");
   }
 
+  const cleaned = original.map(normalizeString).filter(Boolean);
+
   if (
-    categories.length !== original.length ||
+    cleaned.length !== original.length ||
     original.some((item) => item !== item.trim())
   ) {
-    warnings.push("Remove duplicate or empty categories and trim whitespace.");
+    warnings.push("Remove empty categories and trim whitespace.");
+  }
+
+  const normalized = cleaned.map((category) => {
+    const result = normalizeArticleCategory(config.collection, category);
+
+    if (result.changed) {
+      warnings.push(
+        `Normalize category "${category}" to "${result.category}".`,
+      );
+    }
+
+    if (!result.recognized) {
+      warnings.push(`Unknown category "${category}" will be preserved.`);
+    }
+
+    return result.category;
+  });
+
+  const categories = [...new Set(normalized)];
+
+  if (categories.length !== normalized.length) {
+    warnings.push("Remove duplicate categories.");
   }
 
   if (categories.length === 0) {
-    warnings.push(`No usable categories. Using "${defaultCategory}".`);
+    warnings.push(`No usable categories. Using "${config.defaultCategory}".`);
 
-    return [defaultCategory];
+    return [config.defaultCategory];
   }
 
   return categories;
@@ -313,7 +336,7 @@ function validateArticle(fileName, config) {
   // Preserve all valid categories.
   const categories = normalizeCategories(
     normalized.categories,
-    config.defaultCategory,
+    config,
     warnings,
     errors,
   );

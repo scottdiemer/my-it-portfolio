@@ -1,7 +1,7 @@
 ---
 "title": "IT Lab Journal: Automated SSH Deployment & Windows AD Configuration"
 "date": "2026-07-14"
-"categories": ["Systems Administration"]
+"categories": ["System Administration"]
 "summary": "Successfully resolved deployment pathing issues to launch the Next.js portfolio server via SSH and added core AD roles/users to Windows Server, while troubleshooting ongoing installation blockers with the Windows Desktop Client."
 "featured": false
 ---

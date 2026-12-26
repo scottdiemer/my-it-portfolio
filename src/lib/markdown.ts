@@ -8,9 +8,10 @@ import type {
 } from "@/types/article";
 
 const config: ArticleCollectionConfig = {
+  collection: "journal",
   directory: path.join(process.cwd(), "_journal"),
   defaultCategory: "Uncategorized",
-  sanitizeHtml: false,
+  sanitizeHtml: true,
 };
 
 // Maintain compatibility with existing Journal components

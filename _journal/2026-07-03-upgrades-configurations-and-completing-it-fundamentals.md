@@ -1,7 +1,7 @@
 ---
 "title": "Upgrades, Configurations, and Completing IT Fundamentals"
 "date": "2026-07-03"
-"categories": ["Learning Path"]
+"categories": ["IT Fundamentals & Learning"]
 "summary": "A productive sprint upgrading my Ubuntu server, refining my Neovim environment, fixing Next.js markdown rendering, and completing the first course of the Google IT Support Professional Certificate."
 "featured": false
 ---

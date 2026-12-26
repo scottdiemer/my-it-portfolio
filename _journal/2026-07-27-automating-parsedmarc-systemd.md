@@ -1,7 +1,7 @@
 ---
 "title": "Tech Journal: Automating DMARC Report Parsing with parsedmarc, GNOME Keyring, and Systemd"
 "date": "2026-07-27"
-"categories": ["Systems Administration","Mail Security","Automation"]
+"categories": ["System Administration","Email Infrastructure & Security","Automation"]
 "summary": "Configured and automated daily DMARC report parsing on Arch Linux using parsedmarc, GNOME Keyring via secret-tool for secure credential injection, and systemd user services/timers."
 "featured": false
 ---

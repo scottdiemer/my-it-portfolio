@@ -1,39 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarDays, Clock } from "lucide-react";
-import { getAllInsights, type InsightMetadata } from "@/lib/insights";
+import { BookOpen } from "lucide-react";
+import { getAllInsights } from "@/lib/insights";
+import FeaturedArticle from "@/components/articles/FeaturedArticle";
+import ArticleArchive from "@/components/articles/ArticleArchive";
+import ArticleGrid from "@/components/articles/ArticleGrid";
 
 export const metadata: Metadata = {
   title: "Industry Insights",
   description:
     "Perspectives on the pet industry, independent retail, brand development, distribution relationships and consultative sales from Scott Diemer.",
 };
-
-function formatDate(date: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(date));
-}
-
-function ArticleDetails({ article }: { article: InsightMetadata }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-charcoal/70">
-      <span className="inline-flex items-center gap-1.5">
-        <CalendarDays size={14} aria-hidden="true" />
-        <time dateTime={article.date}>{formatDate(article.date)}</time>
-      </span>
-
-      <span className="inline-flex items-center gap-1.5">
-        <Clock size={14} aria-hidden="true" />
-        {article.readingTime} min read
-      </span>
-    </div>
-  );
-}
 
 export default function InsightsPage() {
   const articles = getAllInsights();
@@ -98,56 +75,7 @@ export default function InsightsPage() {
           <div className="site-container">
             <p className="section-label mb-5">Featured Insight</p>
 
-            <article
-              className={`overflow-hidden rounded-xl border border-forest/10 bg-white shadow-sm ${
-                featuredArticle.image ? "grid lg:grid-cols-2" : ""
-              }`}
-            >
-              {featuredArticle.image && (
-                <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:min-h-[340px]">
-                  <Image
-                    src={featuredArticle.image}
-                    alt={featuredArticle.imageAlt ?? featuredArticle.title}
-                    fill
-                    sizes="(max-width: 1023px) 90vw, 550px"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-
-              <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-sage">
-                  {featuredArticle.category}
-                </p>
-
-                <h2 className="text-2xl leading-tight sm:text-3xl md:text-4xl">
-                  <Link
-                    href={`/insights/${featuredArticle.slug}/`}
-                    className="hover:text-sage"
-                  >
-                    {featuredArticle.title}
-                  </Link>
-                </h2>
-
-                <div className="mt-4">
-                  <ArticleDetails article={featuredArticle} />
-                </div>
-
-                <p className="mt-5 leading-relaxed text-charcoal/80">
-                  {featuredArticle.summary}
-                </p>
-
-                <div className="mt-7">
-                  <Link
-                    href={`/insights/${featuredArticle.slug}/`}
-                    className="btn-primary gap-2"
-                  >
-                    Read Article
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+            <FeaturedArticle article={featuredArticle} basePath="/insights/" />
           </div>
         </section>
       )}
@@ -167,62 +95,14 @@ export default function InsightsPage() {
           </div>
 
           {remainingArticles.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {remainingArticles.map((article) => (
-                <article
-                  key={article.slug}
-                  className="flex flex-col overflow-hidden rounded-xl border border-forest/10 bg-cream transition-shadow hover:shadow-md"
-                >
-                  {article.image && (
-                    <Link
-                      href={`/insights/${article.slug}/`}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      className="relative block aspect-[3/2] overflow-hidden"
-                    >
-                      <Image
-                        src={article.image}
-                        alt={article.imageAlt ?? ""}
-                        fill
-                        sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 350px"
-                        className="object-cover"
-                      />
-                    </Link>
-                  )}
-
-                  <div className="flex grow flex-col p-6">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-sage">
-                      {article.category}
-                    </p>
-
-                    <h3 className="text-xl leading-snug sm:text-2xl">
-                      <Link
-                        href={`/insights/${article.slug}/`}
-                        className="hover:text-sage"
-                      >
-                        {article.title}
-                      </Link>
-                    </h3>
-
-                    <div className="mt-4">
-                      <ArticleDetails article={article} />
-                    </div>
-
-                    <p className="mt-4 mb-6 grow text-sm leading-relaxed text-charcoal/80">
-                      {article.summary}
-                    </p>
-
-                    <Link
-                      href={`/insights/${article.slug}/`}
-                      className="inline-flex items-center gap-2 self-start text-sm font-semibold text-forest hover:text-sage"
-                    >
-                      Read Article
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
+            articles.length >= 8 ? (
+              <ArticleArchive
+                articles={remainingArticles}
+                basePath="/insights/"
+              />
+            ) : (
+              <ArticleGrid articles={remainingArticles} basePath="/insights/" />
+            )
           ) : (
             <div className="rounded-xl border border-forest/10 bg-cream px-6 py-12 text-center">
               <div className="mb-4 inline-flex rounded-full bg-white p-4 text-sage">

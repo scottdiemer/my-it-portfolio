@@ -1,7 +1,7 @@
 ---
 "title": "Breaking the Shell: A Two-Day Standoff with a Broken Windows 11 VM and a Linux-Inspired Solution"
 "date": "2026-07-17"
-"categories": ["Systems Administration"]
+"categories": ["System Administration"]
 "summary": "A chronicle of a 48-hour battle against a corrupted Windows 11 Enterprise update that bricked the desktop shell UI. Details the creative navigation workarounds used when shortcuts failed, a unique PowerShell pipeline fix inspired by Linux grep logic, and the ultimate lesson learned in recognizing a sunk cost and utilizing hypervisor snapshots."
 "featured": false
 ---

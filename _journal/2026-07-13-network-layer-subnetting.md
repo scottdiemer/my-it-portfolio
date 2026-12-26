@@ -1,7 +1,7 @@
 ---
 "title": "Portfolio Journal: Demystifying the Network Layer & Subnetting"
 "date": "2026-07-13"
-"categories": ["learning-journal"]
+"categories": ["IT Fundamentals & Learning"]
 "summary": "Completed the Network Layer and Subnetting modules in the Grow with Google IT Support course, covering IPv4 encapsulation, ARP, binary math, and CIDR notation, and earned 100% on both practice assessments."
 "featured": false
 ---

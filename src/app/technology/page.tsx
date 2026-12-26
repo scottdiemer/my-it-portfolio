@@ -14,6 +14,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { getJournalPosts } from "@/lib/markdown";
+import ArticleGrid from "@/components/articles/ArticleGrid";
 
 export const metadata: Metadata = {
   title: "Technology & Continuous Learning",
@@ -92,27 +93,10 @@ const businessApplications = [
   },
 ];
 
-function formatDate(date: string | Date): string {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "";
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(parsedDate);
-}
-
 export default function TechnologyPage() {
   const journalPosts = getJournalPosts();
 
-  const recentPosts = [...journalPosts]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3);
+  const recentPosts = journalPosts.slice(0, 3);
 
   return (
     <>
@@ -266,9 +250,10 @@ export default function TechnologyPage() {
               </p>
 
               <p>
-                Industry Insights articles are managed through Markdown files,
-                supported by custom metadata normalization, validation and
-                correction utilities.
+                Industry Insights and Technical Journal articles share a
+                Markdown processing engine, reusable presentation components and
+                custom metadata normalization, validation and correction
+                utilities.
               </p>
 
               <p>
@@ -455,42 +440,12 @@ export default function TechnologyPage() {
           </div>
 
           {recentPosts.length > 0 && (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {recentPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="flex flex-col rounded-xl border border-forest/10 bg-white p-6"
-                >
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-sage">
-                    {post.category[0] ?? "Technology"}
-                  </p>
-
-                  <h3 className="text-xl leading-snug">
-                    <Link
-                      href={`/journal/${post.slug}/`}
-                      className="hover:text-sage"
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-3 text-xs text-charcoal/70">
-                    {formatDate(post.date)}
-                  </p>
-
-                  <p className="mt-4 mb-6 grow text-sm leading-relaxed text-charcoal/80">
-                    {post.summary}
-                  </p>
-
-                  <Link
-                    href={`/journal/${post.slug}/`}
-                    className="inline-flex items-center gap-2 self-start text-sm font-semibold text-forest hover:text-sage"
-                  >
-                    Read Article
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </article>
-              ))}
+            <div className="mt-8">
+              <ArticleGrid
+                articles={recentPosts}
+                basePath="/journal/"
+                variant="related"
+              />
             </div>
           )}
 

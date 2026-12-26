@@ -15,6 +15,7 @@ export interface Article extends ArticleMetadata {
 }
 
 export interface ArticleCollectionConfig {
+  collection: string;
   directory: string;
   defaultCategory: string;
   sanitizeHtml: boolean;

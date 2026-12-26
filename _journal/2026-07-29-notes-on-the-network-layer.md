@@ -1,7 +1,7 @@
 ---
 "title": "Notes: The Network Layer"
 "date": "2026-07-29"
-"categories": ["Networking","Notes"]
+"categories": ["Networking","IT Fundamentals & Learning"]
 "summary": "Notes on section 'The Network Layer' on 'The Bits and Bytes of Computer Networking' course at Coursera/Grow with Google."
 "featured": false
 ---

@@ -1,7 +1,7 @@
 ---
 "title": "Recovering a Broken Production Stack After a Server Upgrade"
 "date": "2026-08-13"
-"categories": ["Systems Administration","Docker","PostgreSQL","Web Infrastructure","Troubleshooting"]
+"categories": ["System Administration","Docker","PostgreSQL","Web Infrastructure","Troubleshooting"]
 "summary": "A production server upgrade broke my Dockerized KeystoneJS, PostgreSQL, and Next.js stack. This is how I recovered the database, fixed image storage and Docker networking, redeployed the backend, and built a verified backup strategy."
 "featured": false
 ---

@@ -1,7 +1,7 @@
 ---
 "title": "Technical Update: Pre-Upgrade Backups, Ubuntu 24.04 LTS Migration & Service Recovery"
 "date": "2026-07-31"
-"categories": ["Systems Administration","Linux"]
+"categories": ["System Administration","Linux"]
 "summary": "Upgraded main VPS infrastructure from Ubuntu 22.04 to 24.04 LTS (Noble Numbat). Created manual tarball archives and MySQL dumps for Mailcow, osTicket, and Nginx configurations prior to the migration. Restored full osTicket functionality by installing PHP 8.1-FPM via the Ondřej Surý PPA to resolve PHP 8.3 incompatibilities, re-initialized Docker stacks, and updated UFW and Fail2ban whitelists."
 "featured": false
 ---

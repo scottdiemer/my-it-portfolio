@@ -1,7 +1,7 @@
 ---
 "title": "Technical Review & Completing OS Fundamentals"
 "date": "2026-06-29"
-"categories": ["Fundamentals"]
+"categories": ["IT Fundamentals & Learning"]
 "summary": "Completed the OS Fundamentals module, passing an interactive architectural review on kernel mechanics and provisioning live Windows and Linux virtual machines via Qwiklabs."
 "featured": false
 ---

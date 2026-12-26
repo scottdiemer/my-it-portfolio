@@ -1,7 +1,7 @@
 ---
 "title": "Deploying and Hardening a Self-Hosted Mailcow Mail Server"
 "date": "2026-07-21"
-"categories": ["Systems Administration","Networking"]
+"categories": ["System Administration","Networking"]
 "summary": "Documented the deployment of a containerized Mailcow mail server (Postfix, Dovecot, Rspamd) on an Ubuntu VPS, including osTicket integration, Postfix IPv4 routing adjustments, and full DNS authentication hardening (SPF, DKIM, DMARC, and PTR) to achieve a 10/10 mail deliverability score."
 "featured": false
 ---
