@@ -1,8 +1,9 @@
 ---
-title: "Glossary of Networking Terms - Course 2 Module 1"
-date: "July 7, 2026"
-category: "Networking"
-summary: "Glossary of Common Networking Terms"
+"title": "Glossary of Networking Terms - Course 2 Module 1"
+"date": "2026-07-07"
+"categories": ["Networking"]
+"summary": "Glossary of Common Networking Terms"
+"featured": false
 ---
 
 # Glossary Terms - The Bits and Bytes of Computer Networking

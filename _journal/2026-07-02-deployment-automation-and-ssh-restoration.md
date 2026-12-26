@@ -1,8 +1,9 @@
 ---
-title: "Automating Deployments, Restoring GitHub SSH Access, and System Administration Training"
-date: "July 2, 2026"
-category: "System Administration"
-summary: "Troubleshooting a custom deployment bash script, resolving sudden git authentication failures caused by inactive SSH key pruning, and advancing through core IT infrastructure and software modules."
+"title": "Automating Deployments, Restoring GitHub SSH Access, and System Administration Training"
+"date": "2026-07-02"
+"categories": ["System Administration"]
+"summary": "Troubleshooting a custom deployment bash script, resolving sudden git authentication failures caused by inactive SSH key pruning, and advancing through core IT infrastructure and software modules."
+"featured": false
 ---
 
 # Tech Journal: July 2, 2026

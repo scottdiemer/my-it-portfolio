@@ -1,11 +1,9 @@
 ---
-title: "Getting More Comfortable with PowerShell After Years of Linux"
-date: "October 14, 2026"
-category:
-  - Windows
-  - PowerShell
-  - IT Support
-summary: "Working through Windows administration after years of Linux has meant retraining some familiar command-line habits. This entry looks at what has started to click for me with PowerShell and how the concepts compare with the Linux tools I already know."
+"title": "Getting More Comfortable with PowerShell After Years of Linux"
+"date": "2026-10-14"
+"categories": ["Windows","PowerShell","IT Support"]
+"summary": "Working through Windows administration after years of Linux has meant retraining some familiar command-line habits. This entry looks at what has started to click for me with PowerShell and how the concepts compare with the Linux tools I already know."
+"featured": false
 ---
 
 I have used Linux for a long time, so one of the more interesting parts of learning Windows administration has been getting used to PowerShell.

@@ -1,8 +1,9 @@
 ---
-title: "ModSecurity and Fail2Ban Web Server Security"
-date: "October 23, 2026"
-category: "IT / Server Administration"
-summary: "Installed and configured ModSecurity with the OWASP Core Rule Set on the Farm City Nginx web server, tuned a GraphQL false positive and integrated Fail2Ban to temporarily ban repeat offenders."
+"title": "ModSecurity and Fail2Ban Web Server Security"
+"date": "2026-10-23"
+"categories": ["IT / Server Administration"]
+"summary": "Installed and configured ModSecurity with the OWASP Core Rule Set on the Farm City Nginx web server, tuned a GraphQL false positive and integrated Fail2Ban to temporarily ban repeat offenders."
+"featured": false
 ---
 
 ## Server Environment

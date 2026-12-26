@@ -7,8 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "insights:check": "node scripts/validate-insights.mjs",
-    "insights:fix": "node scripts/validate-insights.mjs --fix"
+    "articles:check": "node scripts/validate-articles.mjs all",
+    "articles:fix": "node scripts/validate-articles.mjs all --fix",
+    "insights:check": "node scripts/validate-articles.mjs insights",
+    "insights:fix": "node scripts/validate-articles.mjs insights --fix",
+    "journal:check": "node scripts/validate-articles.mjs journal",
+    "journal:fix": "node scripts/validate-articles.mjs journal --fix"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",

@@ -1,8 +1,9 @@
 ---
-title: "Upgrades, Configurations, and Completing IT Fundamentals"
-date: "July 3, 2026"
-category: "Learning Path"
-summary: "A productive sprint upgrading my Ubuntu server, refining my Neovim environment, fixing Next.js markdown rendering, and completing the first course of the Google IT Support Professional Certificate."
+"title": "Upgrades, Configurations, and Completing IT Fundamentals"
+"date": "2026-07-03"
+"categories": ["Learning Path"]
+"summary": "A productive sprint upgrading my Ubuntu server, refining my Neovim environment, fixing Next.js markdown rendering, and completing the first course of the Google IT Support Professional Certificate."
+"featured": false
 ---
 
 It has been an incredibly productive push over the last couple of days. I’ve been working across my entire stack—from server maintenance and local editor configurations to front-end styling fixes and completing a major educational milestone.

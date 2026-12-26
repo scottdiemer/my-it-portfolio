@@ -1,8 +1,9 @@
 ---
-title: "Building and Deploying a Decoupled Next.js Technical Portfolio via Nginx and SSH"
-date: "June 26, 2026"
-category: "System Administration"
-summary: "An end-to-end breakdown of engineering a Markdown-driven portfolio, optimizing state-managed client routing, isolating content via JSON, and resolving enterprise web-server directory traversal constraints."
+"title": "Building and Deploying a Decoupled Next.js Technical Portfolio via Nginx and SSH"
+"date": "2026-06-26"
+"categories": ["System Administration"]
+"summary": "An end-to-end breakdown of engineering a Markdown-driven portfolio, optimizing state-managed client routing, isolating content via JSON, and resolving enterprise web-server directory traversal constraints."
+"featured": false
 ---
 
 **Author:** Scott Patrick Diemer  

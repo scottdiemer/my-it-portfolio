@@ -1,8 +1,9 @@
 ---
-title: "Email Deliverability Hardening: SPF, DKIM, DMARC Quarantine & Google Verification"
-date: "July 24, 2026"
-category: ["Systems Administration", "Email Infrastructure"]
-summary: "Hardening a Dockerized Mailcow mail server on VPS by configuring strict SPF, DKIM alignment, DMARC quarantine enforcement, and Google Postmaster/Site Verification to achieve 100% deliverability and primary inbox placement."
+"title": "Email Deliverability Hardening: SPF, DKIM, DMARC Quarantine & Google Verification"
+"date": "2026-07-24"
+"categories": ["Systems Administration","Email Infrastructure"]
+"summary": "Hardening a Dockerized Mailcow mail server on VPS by configuring strict SPF, DKIM alignment, DMARC quarantine enforcement, and Google Postmaster/Site Verification to achieve 100% deliverability and primary inbox placement."
+"featured": false
 ---
 
 ## Executive Summary

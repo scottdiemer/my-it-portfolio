@@ -1,8 +1,9 @@
 ---
-title: "Glossary of Software Terms"
-date: "July 1, 2026"
-category: "Software"
-summary: "Glossary of Common Software Terms"
+"title": "Glossary of Software Terms"
+"date": "2026-07-01"
+"categories": ["Software"]
+"summary": "Glossary of Common Software Terms"
+"featured": false
 ---
 
 # Glossary Terms - Software

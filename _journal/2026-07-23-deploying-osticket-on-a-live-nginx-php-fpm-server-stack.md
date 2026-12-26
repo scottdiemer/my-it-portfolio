@@ -1,8 +1,9 @@
 ---
-title: "Deploying osTicket on a Live Nginx & PHP 8.1-FPM Server Stack"
-date: "July 23, 2026"
-category: ["Nginx", "Linux", "osTicket", "System Administration", "Web Infrastructure"]
-summary: "How I engineered custom FastCGI location rules and resolved symlink conflicts on live server infrastructure."
+"title": "Deploying osTicket on a Live Nginx & PHP 8.1-FPM Server Stack"
+"date": "2026-07-23"
+"categories": ["Nginx","Linux","osTicket","System Administration","Web Infrastructure"]
+"summary": "How I engineered custom FastCGI location rules and resolved symlink conflicts on live server infrastructure."
+"featured": false
 ---
 
 **Target Domain**: tickets.scottdiemer.com

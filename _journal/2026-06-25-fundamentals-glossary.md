@@ -1,8 +1,9 @@
 ---
-title: "Fundamentals Glossary"
-date: "June 25, 2026"
-category: "Fundamentals"
-summary: "Glossary of Common Terms"
+"title": "Fundamentals Glossary"
+"date": "2026-06-25"
+"categories": ["Fundamentals"]
+"summary": "Glossary of Common Terms"
+"featured": false
 ---
 
 # Glossary Terms - Fundamentals

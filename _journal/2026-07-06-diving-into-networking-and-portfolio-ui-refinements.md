@@ -1,8 +1,9 @@
 ---
-title: "Diving into Networking and Homepage UI Refinements"
-date: "July 6, 2026"
-category: "Learning Path"
-summary: "Started Course 2 of the Google IT Support Certificate focusing on the TCP/IP model, while pushing new terminal animations, milestone links, and navigation fixes to the homepage."
+"title": "Diving into Networking and Homepage UI Refinements"
+"date": "2026-07-06"
+"categories": ["Learning Path"]
+"summary": "Started Course 2 of the Google IT Support Certificate focusing on the TCP/IP model, while pushing new terminal animations, milestone links, and navigation fixes to the homepage."
+"featured": false
 ---
 
 With the IT Fundamentals course officially checked off, today I dove straight into Course 2 of the Grow with Google program: **The Bits and Bytes of Computer Networking**. 

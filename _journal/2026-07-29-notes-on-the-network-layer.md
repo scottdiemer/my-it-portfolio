@@ -1,8 +1,9 @@
 ---
-title: "Notes: The Network Layer"
-date: "July 29, 2026"
-category: ["Networking", "Notes"]
-summary: "Notes on section 'The Network Layer' on 'The Bits and Bytes of Computer Networking' course at Coursera/Grow with Google."
+"title": "Notes: The Network Layer"
+"date": "2026-07-29"
+"categories": ["Networking","Notes"]
+"summary": "Notes on section 'The Network Layer' on 'The Bits and Bytes of Computer Networking' course at Coursera/Grow with Google."
+"featured": false
 ---
 
 1. Class E IP addresses are reserved for experimental purposes, research, and future development. They are not assigned for general public use or normal internet routing.

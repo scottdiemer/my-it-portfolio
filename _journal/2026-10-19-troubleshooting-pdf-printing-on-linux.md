@@ -1,13 +1,9 @@
 ---
-title: "Troubleshooting a PDF Printing Problem on Linux"
-date: "October 19, 2026"
-category:
-  - Linux
-  - Troubleshooting
-  - CUPS
-  - Ghostscript
-  - Automation
-summary: "A vendor invoice would report a completed print job on Linux while silently dropping the last page. This is how I narrowed the problem down, proved the printer was working and built a simple script to work around the issue."
+"title": "Troubleshooting a PDF Printing Problem on Linux"
+"date": "2026-10-19"
+"categories": ["Linux","Troubleshooting","CUPS","Ghostscript","Automation"]
+"summary": "A vendor invoice would report a completed print job on Linux while silently dropping the last page. This is how I narrowed the problem down, proved the printer was working and built a simple script to work around the issue."
+"featured": false
 ---
 
 # Troubleshooting a PDF Printing Problem on Linux

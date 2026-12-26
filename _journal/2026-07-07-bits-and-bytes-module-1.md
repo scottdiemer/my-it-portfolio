@@ -1,9 +1,10 @@
 ---
-title: "Learning Journal: Diving into the Architecture of Networking"
-date: "July 7, 2026"
-category: "IT Support Certification"
-tags: ["networking", "learning-journal", "it-support", "tcp-ip"]
-summary: "An overview of the fundamental components of computer networking covered in Module 1, focusing on the TCP/IP five-layer model, physical infrastructure including twisted-pair and fiber-optic cabling, and the behavioral evolution from hubs to switches and routers."
+"title": "Learning Journal: Diving into the Architecture of Networking"
+"date": "2026-07-07"
+"categories": ["IT Support Certification"]
+"summary": "An overview of the fundamental components of computer networking covered in Module 1, focusing on the TCP/IP five-layer model, physical infrastructure including twisted-pair and fiber-optic cabling, and the behavioral evolution from hubs to switches and routers."
+"featured": false
+"tags": ["networking","learning-journal","it-support","tcp-ip"]
 ---
 
 Today marked a major milestone as I wrapped up the first module of the networking course. Moving from general IT foundations into the actual plumbing of the internet has been incredibly eye-opening. Networking is easily one of the most critical elements of IT support, and today was all about understanding how data actually moves from point A to point B without getting lost along the way.

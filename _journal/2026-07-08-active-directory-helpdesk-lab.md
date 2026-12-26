@@ -1,8 +1,9 @@
 ---
-title: "Building an Active Directory Domain Controller and Mock Help Desk Environment"
-date: "July 8, 2026"
-category: "System Administration"
-summary: "Configured a Windows Server 2022 virtual machine in KVM to establish an Active Directory Domain Controller baseline, implemented static network routing, resolved host-to-guest clipboard isolation, and provisioned a structured mock help desk directory."
+"title": "Building an Active Directory Domain Controller and Mock Help Desk Environment"
+"date": "2026-07-08"
+"categories": ["System Administration"]
+"summary": "Configured a Windows Server 2022 virtual machine in KVM to establish an Active Directory Domain Controller baseline, implemented static network routing, resolved host-to-guest clipboard isolation, and provisioned a structured mock help desk directory."
+"featured": false
 ---
 
 ### Project Overview

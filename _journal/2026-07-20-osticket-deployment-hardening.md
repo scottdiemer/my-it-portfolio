@@ -1,8 +1,9 @@
 ---
-title: "osTicket Deployment & Infrastructure Hardening"
-date: "July 20, 2026"
-category: "Systems Administration"
-summary: "Deployed a production-ready osTicket instance on a dedicated subdomain (tickets.scottdiemer.com) hosted alongside a portfolio server. Documented full Nginx, MariaDB, and PHP-FPM stack setup, Let's Encrypt SSL provisioning, file permission hardening, setup directory cleanup, and database-level authentication fixes in preparation for Active Directory LDAP integration."
+"title": "osTicket Deployment & Infrastructure Hardening"
+"date": "2026-07-20"
+"categories": ["Systems Administration"]
+"summary": "Deployed a production-ready osTicket instance on a dedicated subdomain (tickets.scottdiemer.com) hosted alongside a portfolio server. Documented full Nginx, MariaDB, and PHP-FPM stack setup, Let's Encrypt SSL provisioning, file permission hardening, setup directory cleanup, and database-level authentication fixes in preparation for Active Directory LDAP integration."
+"featured": false
 ---
 
 # LAB JOURNAL ENTRY: osTicket Deployment & Hardening

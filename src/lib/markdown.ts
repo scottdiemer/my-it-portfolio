@@ -1,71 +1,44 @@
-import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
-import { remark } from "remark";
-import html from "remark-html";
+import { getAllArticles, getArticleBySlug } from "@/lib/articles";
 
-const postsDirectory = path.join(process.cwd(), "_journal");
+import type {
+  Article,
+  ArticleMetadata,
+  ArticleCollectionConfig,
+} from "@/types/article";
 
-// Helper function to ensure category is always returned as a string array
-function normalizeCategories(categoryData: any): string[] {
-  if (!categoryData) return ["Uncategorized"];
-  if (Array.isArray(categoryData)) return categoryData;
-  return [categoryData];
+const config: ArticleCollectionConfig = {
+  directory: path.join(process.cwd(), "_journal"),
+  defaultCategory: "Uncategorized",
+  sanitizeHtml: false,
+};
+
+// Maintain compatibility with existing Journal components
+// until they are migrated to the shared article system.
+export interface JournalMetadata extends ArticleMetadata {
+  category: string[];
 }
 
-// 1. Get a single post by its slug (used to render the article)
-export function getPostBySlug(slug: string) {
-  try {
-    const fullPath = path.join(postsDirectory, `${slug}.md`);
-    const fileContents = fs.readFileSync(fullPath, "utf8");
+export interface JournalPost extends Article {
+  category: string[];
+}
 
-    const { data, content } = matter(fileContents);
+export function getJournalPosts(): JournalMetadata[] {
+  return getAllArticles(config).map((article) => ({
+    ...article,
+    category: article.categories,
+  }));
+}
 
-    const processedContent = remark()
-      .use(html, { sanitize: false })
-      .processSync(content);
+export function getPostBySlug(slug: string): JournalPost | null {
+  const article = getArticleBySlug(slug, config);
 
-    const contentHtml = processedContent.toString();
-
-    return {
-      slug,
-      content: contentHtml,
-      title: data.title,
-      date: data.date,
-      category: normalizeCategories(data.category), // Always returns string[]
-      summary: data.summary,
-    };
-  } catch (error) {
+  if (!article) {
     return null;
   }
-}
 
-// 2. Get all posts (used by generateStaticParams to know what routes to build)
-export function getJournalPosts() {
-  try {
-    if (!fs.existsSync(postsDirectory)) {
-      return [];
-    }
-
-    const fileNames = fs.readdirSync(postsDirectory);
-
-    return fileNames
-      .filter((fileName) => fileName.endsWith(".md"))
-      .map((fileName) => {
-        const slug = fileName.replace(/\.md$/, "");
-        const fullPath = path.join(postsDirectory, fileName);
-        const fileContents = fs.readFileSync(fullPath, "utf8");
-        const { data } = matter(fileContents);
-
-        return {
-          slug,
-          title: data.title,
-          date: data.date,
-          category: normalizeCategories(data.category), // Always returns string[]
-          summary: data.summary,
-        };
-      });
-  } catch (error) {
-    return [];
-  }
+  return {
+    ...article,
+    category: article.categories,
+  };
 }

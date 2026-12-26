@@ -1,8 +1,9 @@
 ---
-title: "Glossary of Networking Terms"
-date: "June 30, 2026"
-category: "Networking"
-summary: "Glossary of Common Networking Terms"
+"title": "Glossary of Networking Terms"
+"date": "2026-06-30"
+"categories": ["Networking"]
+"summary": "Glossary of Common Networking Terms"
+"featured": false
 ---
 
 # Glossary Terms - Networking

@@ -1,8 +1,9 @@
 ---
-title: "Progress Report: Demystifying the Network Layer"
-date: "July 9, 2026"
-category: "Learning Journal"
-summary: "A focused study session on Layer 3 of the OSI model, diving into IPv4 structuring, datagram encapsulation, ARP mechanisms, and an introduction to subnetting."
+"title": "Progress Report: Demystifying the Network Layer"
+"date": "2026-07-09"
+"categories": ["Learning Journal"]
+"summary": "A focused study session on Layer 3 of the OSI model, diving into IPv4 structuring, datagram encapsulation, ARP mechanisms, and an introduction to subnetting."
+"featured": false
 ---
 
 # Journal Entry: July 9, 2026

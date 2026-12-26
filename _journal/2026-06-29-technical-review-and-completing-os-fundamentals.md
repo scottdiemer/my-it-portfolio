@@ -1,8 +1,9 @@
 ---
-title: "Technical Review & Completing OS Fundamentals"
-date: "June 29, 2026"
-category: "Fundamentals"
-summary: "Completed the OS Fundamentals module, passing an interactive architectural review on kernel mechanics and provisioning live Windows and Linux virtual machines via Qwiklabs."
+"title": "Technical Review & Completing OS Fundamentals"
+"date": "2026-06-29"
+"categories": ["Fundamentals"]
+"summary": "Completed the OS Fundamentals module, passing an interactive architectural review on kernel mechanics and provisioning live Windows and Linux virtual machines via Qwiklabs."
+"featured": false
 ---
 
 **Author:** Scott Patrick Diemer  

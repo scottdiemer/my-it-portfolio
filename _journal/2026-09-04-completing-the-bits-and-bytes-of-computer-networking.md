@@ -1,8 +1,9 @@
 ---
-title: "Completing The Bits and Bytes of Computer Networking"
-date: "September 4, 2026"
-category: ["Networking", "IT Support", "Professional Development"]
-summary: "A reflection on completing The Bits and Bytes of Computer Networking and the study guide I built along the way covering TCP/IP, DNS, DHCP, NAT, WANs, wireless networking, cloud computing, IPv6, and network troubleshooting."
+"title": "Completing The Bits and Bytes of Computer Networking"
+"date": "2026-09-04"
+"categories": ["Networking","IT Support","Professional Development"]
+"summary": "A reflection on completing The Bits and Bytes of Computer Networking and the study guide I built along the way covering TCP/IP, DNS, DHCP, NAT, WANs, wireless networking, cloud computing, IPv6, and network troubleshooting."
+"featured": false
 ---
 
 I recently completed **The Bits and Bytes of Computer Networking**, the networking course in the Google IT Support Professional Certificate.
