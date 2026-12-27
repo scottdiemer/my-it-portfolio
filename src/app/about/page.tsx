@@ -2,6 +2,7 @@ import { createPageMetadata } from "@/lib/social-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Handshake, BookOpen, TrendingUp } from "lucide-react";
+import PortraitImage from "@/components/PortraitImage";
 
 export const metadata = createPageMetadata({
   title: "About Me",
@@ -270,7 +271,7 @@ export default function AboutPage() {
         <div className="site-container grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <figure className="mx-auto w-full max-w-sm">
             <div className="relative aspect-4/5 overflow-hidden rounded-xl border-2 border-gold shadow-md">
-              <Image
+              <PortraitImage
                 src="/images/personal/scott-and-summer.webp"
                 alt="Portrait of Scott Diemer with his Boston Terrier, Summer"
                 fill

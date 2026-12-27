@@ -6,3 +6,6 @@ out/
 next-env.d.ts
 
 *.tsbuildinfo
+
+# Automatically generated responsive images
+/public/images/optimized/

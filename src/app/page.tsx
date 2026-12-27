@@ -10,6 +10,7 @@ import {
   Monitor,
   ArrowRight,
 } from "lucide-react";
+import PortraitImage from "@/components/PortraitImage";
 
 export const metadata: Metadata = {
   alternates: {
@@ -122,12 +123,13 @@ export default function HomePage() {
           </div>
 
           <div className="relative mx-auto aspect-5/4 w-full max-w-lg overflow-hidden rounded-xl border-2 border-gold shadow-xl">
-            <Image
+            <PortraitImage
               src="/images/personal/scott-portrait.webp"
               alt="Scott Diemer, pet industry professional based in Central Florida"
               fill
-              priority
-              sizes="(max-width: 1023px) 90vw, 500px"
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 639px) calc(100vw - 40px), 512px"
               className="object-cover object-[center_8%]"
             />
           </div>

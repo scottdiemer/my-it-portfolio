@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run images:optimize && next dev",
+    "build": "npm run images:optimize && next build",
     "start": "next start",
     "lint": "next lint",
     "articles:check": "node scripts/validate-articles.mjs all",
@@ -12,7 +12,8 @@
     "insights:check": "node scripts/validate-articles.mjs insights",
     "insights:fix": "node scripts/validate-articles.mjs insights --fix",
     "journal:check": "node scripts/validate-articles.mjs journal",
-    "journal:fix": "node scripts/validate-articles.mjs journal --fix"
+    "journal:fix": "node scripts/validate-articles.mjs journal --fix",
+    "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
@@ -40,6 +41,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.4.38",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   },

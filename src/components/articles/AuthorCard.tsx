@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import PortraitImage from "@/components/PortraitImage";
 
 interface AuthorCardProps {
   biography: string;
@@ -20,15 +20,13 @@ export default function AuthorCard({
   return (
     <aside className="mt-12 border-t border-forest/15 pt-8">
       <div className="flex flex-col items-start gap-5 rounded-xl bg-cream p-6 sm:flex-row sm:items-center sm:p-8">
-        <div className="relative size-24 shrink-0 overflow-hidden rounded-full">
-          <Image
-            src={image}
-            alt={name}
-            fill
-            sizes="96px"
-            className="object-cover object-[center_15%]"
-          />
-        </div>
+        <PortraitImage
+          src={image}
+          alt={name}
+          fill
+          sizes="96px"
+          className="object-cover object-[center_15%]"
+        />
 
         <div>
           <p className="section-label mb-2">About the Author</p>
