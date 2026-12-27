@@ -14,32 +14,13 @@ const config: ArticleCollectionConfig = {
   sanitizeHtml: true,
 };
 
-// Maintain compatibility with existing Journal components
-// until they are migrated to the shared article system.
-export interface JournalMetadata extends ArticleMetadata {
-  category: string[];
-}
-
-export interface JournalPost extends Article {
-  category: string[];
-}
+export type JournalMetadata = ArticleMetadata;
+export type JournalPost = Article;
 
 export function getJournalPosts(): JournalMetadata[] {
-  return getAllArticles(config).map((article) => ({
-    ...article,
-    category: article.categories,
-  }));
+  return getAllArticles(config);
 }
 
 export function getPostBySlug(slug: string): JournalPost | null {
-  const article = getArticleBySlug(slug, config);
-
-  if (!article) {
-    return null;
-  }
-
-  return {
-    ...article,
-    category: article.categories,
-  };
+  return getArticleBySlug(slug, config);
 }
