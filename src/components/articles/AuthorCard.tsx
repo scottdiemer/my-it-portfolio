@@ -20,13 +20,15 @@ export default function AuthorCard({
   return (
     <aside className="mt-12 border-t border-forest/15 pt-8">
       <div className="flex flex-col items-start gap-5 rounded-xl bg-cream p-6 sm:flex-row sm:items-center sm:p-8">
-        <PortraitImage
-          src={image}
-          alt={name}
-          fill
-          sizes="96px"
-          className="object-cover object-[center_15%]"
-        />
+        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full">
+          <PortraitImage
+            src={image}
+            alt={name}
+            fill
+            sizes="96px"
+            className="object-cover object-[center_15%]"
+          />
+        </div>
 
         <div>
           <p className="section-label mb-2">About the Author</p>
