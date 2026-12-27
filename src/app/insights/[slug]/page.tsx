@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { defaultOpenGraph, defaultTwitter } from "@/lib/social-metadata";
 import { getAllInsights, getInsightBySlug } from "@/lib/insights";
 
 import ArticleHeader from "@/components/articles/ArticleHeader";
@@ -41,28 +42,27 @@ export async function generateMetadata({
       canonical: `/insights/${slug}/`,
     },
     openGraph: {
+      ...defaultOpenGraph,
       type: "article",
       title: article.title,
       description: article.summary,
       url: `/insights/${slug}/`,
       publishedTime: article.date,
       authors: ["Scott Diemer"],
-      ...(article.image
-        ? {
-            images: [
-              {
-                url: article.image,
-                alt: article.imageAlt ?? article.title,
-              },
-            ],
-          }
-        : {}),
+      images: article.image
+        ? [
+            {
+              url: article.image,
+              alt: article.imageAlt ?? article.title,
+            },
+          ]
+        : defaultOpenGraph.images,
     },
     twitter: {
-      card: article.image ? "summary_large_image" : "summary",
+      ...defaultTwitter,
       title: article.title,
       description: article.summary,
-      ...(article.image ? { images: [article.image] } : {}),
+      images: article.image ? [article.image] : defaultTwitter.images,
     },
   };
 }

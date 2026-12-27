@@ -4,6 +4,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { defaultOpenGraph, defaultTwitter } from "../lib/social-metadata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,17 +32,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Scott Diemer" }],
 
   openGraph: {
+    ...defaultOpenGraph,
     title: "Scott Diemer | Pet Industry Professional",
     description:
       "A retailer's perspective. A manufacturer's advantage. Over three decades of hands-on pet industry experience.",
     url: "https://scottdiemer.com",
-    siteName: "Scott Diemer",
-    locale: "en_US",
     type: "website",
   },
 
   twitter: {
-    card: "summary_large_image",
+    ...defaultTwitter,
     title: "Scott Diemer | Pet Industry Professional",
     description:
       "Independent retail expertise, pet industry experience and business relationships.",

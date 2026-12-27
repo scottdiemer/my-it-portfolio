@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOpenGraph, defaultTwitter } from "../../lib/social-metadata";
 import Link from "next/link";
 import {
   Mail,
@@ -18,11 +19,18 @@ export const metadata: Metadata = {
     canonical: "/contact/",
   },
   openGraph: {
+    ...defaultOpenGraph,
     title: "Contact Scott Diemer",
     description:
       "Connect to discuss professional opportunities, industry relationships and business development.",
     url: "/contact/",
     type: "website",
+  },
+  twitter: {
+    ...defaultTwitter,
+    title: "Contact Scott Diemer",
+    description:
+      "Connect to discuss professional opportunities, industry relationships and business development.",
   },
 };
 
@@ -104,7 +112,10 @@ export default function ContactPage() {
             {/* LinkedIn */}
             <div className="flex h-full flex-col rounded-xl border border-forest/10 bg-cream p-6 md:p-4 lg:p-8">
               <div className="mb-5 flex size-12 items-center justify-center rounded-lg bg-sage/10">
-                <BriefcaseBusiness className="size-6 text-sage" aria-hidden="true" />
+                <BriefcaseBusiness
+                  className="size-6 text-sage"
+                  aria-hidden="true"
+                />
               </div>
 
               <h3 className="mb-3 text-2xl">LinkedIn</h3>
