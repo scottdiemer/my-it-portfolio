@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Handshake, BookOpen, TrendingUp } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About Me",
   description:
     "Learn about Scott Diemer's 33 years of pet and animal industry experience, independent retail background, business philosophy and professional journey.",
-};
+  path: "/about/",
+  socialDescription:
+    "Discover my professional journey, independent retail experience and business philosophy.",
+});
 
 const principles = [
   {

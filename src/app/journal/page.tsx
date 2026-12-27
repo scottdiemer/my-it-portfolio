@@ -1,17 +1,15 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getJournalPosts } from "@/lib/markdown";
 import ArticleArchive from "@/components/articles/ArticleArchive";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Technical Journal",
   description:
     "Technical articles, project documentation and learning notes by Scott Diemer covering Linux, networking, server administration, web development and information technology.",
-  alternates: {
-    canonical: "/journal/",
-  },
-};
+  path: "/journal/",
+});
 
 export default function JournalPage() {
   const articles = getJournalPosts();

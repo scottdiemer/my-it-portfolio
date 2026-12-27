@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,11 +16,14 @@ import {
 import { getJournalPosts } from "@/lib/markdown";
 import ArticleGrid from "@/components/articles/ArticleGrid";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Technology & Continuous Learning",
   description:
     "Explore Scott Diemer's technical capabilities, including Linux, website development, server administration, business technology and ongoing professional education.",
-};
+  path: "/technology/",
+  socialDescription:
+    "Practical technology skills, business problem-solving, web development and a commitment to continuous learning.",
+});
 
 const technicalSkills = [
   {

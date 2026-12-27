@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,11 +12,14 @@ import {
   Users,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Experience & Case Studies",
   description:
     "Explore Scott Diemer's practical pet industry experience through real-world examples of brand development, customer retention, purchasing, distribution relationships and retail strategy.",
-};
+  path: "/experience/",
+  socialDescription:
+    "Real-world examples of brand development, purchasing strategy, customer retention and distributor relationships.",
+});
 
 const responsibilities = [
   {

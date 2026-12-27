@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { getAllInsights } from "@/lib/insights";
@@ -6,11 +6,14 @@ import FeaturedArticle from "@/components/articles/FeaturedArticle";
 import ArticleArchive from "@/components/articles/ArticleArchive";
 import ArticleGrid from "@/components/articles/ArticleGrid";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Industry Insights",
   description:
     "Perspectives on the pet industry, independent retail, brand development, distribution relationships and consultative sales from Scott Diemer.",
-};
+  path: "/insights/",
+  socialDescription:
+    "Pet industry perspectives on brand development, independent retail, consultative sales and lasting business relationships.",
+});
 
 export default function InsightsPage() {
   const articles = getAllInsights();

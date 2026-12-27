@@ -1,7 +1,9 @@
+import JsonLd from "@/components/JsonLd";
+import { createArticleSchema } from "@/lib/structured-data";
 import type { Metadata } from "next";
+import { createArticleMetadata } from "@/lib/social-metadata";
 import { notFound } from "next/navigation";
 import { getJournalPosts, getPostBySlug } from "@/lib/markdown";
-import { defaultOpenGraph, defaultTwitter } from "@/lib/social-metadata";
 
 import ArticleHeader from "@/components/articles/ArticleHeader";
 import ArticleContent from "@/components/articles/ArticleContent";
@@ -34,36 +36,7 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: article.title,
-    description: article.summary,
-    alternates: {
-      canonical: `/journal/${slug}/`,
-    },
-    openGraph: {
-      ...defaultOpenGraph,
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `/journal/${slug}/`,
-      publishedTime: article.date,
-      authors: ["Scott Diemer"],
-      images: article.image
-        ? [
-            {
-              url: article.image,
-              alt: article.imageAlt ?? article.title,
-            },
-          ]
-        : defaultOpenGraph.images,
-    },
-    twitter: {
-      ...defaultTwitter,
-      title: article.title,
-      description: article.summary,
-      images: article.image ? [article.image] : defaultTwitter.images,
-    },
-  };
+  return createArticleMetadata(article, "/journal/");
 }
 
 export default async function JournalArticlePage({ params }: PageProps) {
@@ -88,6 +61,8 @@ export default async function JournalArticlePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={createArticleSchema(article, "/journal/")} />
+
       <ArticleHeader
         article={article}
         basePath="/journal/"

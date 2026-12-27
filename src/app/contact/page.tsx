@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { defaultOpenGraph, defaultTwitter } from "../../lib/social-metadata";
+import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import {
   Mail,
@@ -11,28 +10,15 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contact",
   description:
     "Connect with Scott Diemer, a Florida-based pet industry professional with 33 years of experience in independent retail, purchasing and consultative sales.",
-  alternates: {
-    canonical: "/contact/",
-  },
-  openGraph: {
-    ...defaultOpenGraph,
-    title: "Contact Scott Diemer",
-    description:
-      "Connect to discuss professional opportunities, industry relationships and business development.",
-    url: "/contact/",
-    type: "website",
-  },
-  twitter: {
-    ...defaultTwitter,
-    title: "Contact Scott Diemer",
-    description:
-      "Connect to discuss professional opportunities, industry relationships and business development.",
-  },
-};
+  path: "/contact/",
+  socialTitle: "Contact Scott Diemer",
+  socialDescription:
+    "Connect to discuss professional opportunities, industry relationships and business development.",
+});
 
 const opportunities = [
   "Territory & Regional Sales",

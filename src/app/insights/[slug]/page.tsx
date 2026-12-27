@@ -1,7 +1,9 @@
+import JsonLd from "@/components/JsonLd";
+import { createArticleSchema } from "@/lib/structured-data";
 import type { Metadata } from "next";
+import { createArticleMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { defaultOpenGraph, defaultTwitter } from "@/lib/social-metadata";
 import { getAllInsights, getInsightBySlug } from "@/lib/insights";
 
 import ArticleHeader from "@/components/articles/ArticleHeader";
@@ -35,36 +37,7 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: article.title,
-    description: article.summary,
-    alternates: {
-      canonical: `/insights/${slug}/`,
-    },
-    openGraph: {
-      ...defaultOpenGraph,
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `/insights/${slug}/`,
-      publishedTime: article.date,
-      authors: ["Scott Diemer"],
-      images: article.image
-        ? [
-            {
-              url: article.image,
-              alt: article.imageAlt ?? article.title,
-            },
-          ]
-        : defaultOpenGraph.images,
-    },
-    twitter: {
-      ...defaultTwitter,
-      title: article.title,
-      description: article.summary,
-      images: article.image ? [article.image] : defaultTwitter.images,
-    },
-  };
+  return createArticleMetadata(article, "/insights/");
 }
 
 export default async function InsightArticlePage({ params }: PageProps) {
@@ -89,6 +62,8 @@ export default async function InsightArticlePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={createArticleSchema(article, "/insights/")} />
+
       <ArticleHeader
         article={article}
         basePath="/insights/"

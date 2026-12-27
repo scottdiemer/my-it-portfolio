@@ -5,6 +5,8 @@ import Script from "next/script";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { defaultOpenGraph, defaultTwitter } from "../lib/social-metadata";
+import JsonLd from "@/components/JsonLd";
+import { createWebsiteSchema } from "@/lib/structured-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -60,6 +62,8 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable}`}
     >
       <body className="min-h-screen flex flex-col">
+        <JsonLd data={createWebsiteSchema()} />
+
         {/* Production Analytics */}
         {process.env.NODE_ENV === "production" && (
           <Script
