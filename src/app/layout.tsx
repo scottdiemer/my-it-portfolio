@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import { defaultOpenGraph, defaultTwitter } from "../lib/social-metadata";
 import JsonLd from "@/components/JsonLd";
 import { createWebsiteSchema } from "@/lib/structured-data";
+import { siteConfig } from "@/lib/site-config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,31 +21,33 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const defaultTitle = `${siteConfig.name} | ${siteConfig.title}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://scottdiemer.com"),
+  metadataBase: new URL(siteConfig.url),
 
   title: {
-    default: "Scott Diemer | Pet Industry Professional",
-    template: "%s | Scott Diemer",
+    default: defaultTitle,
+    template: `%s | ${siteConfig.name}`,
   },
 
   description:
     "Pet industry professional with over three decades of experience in independent retail, purchasing, brand development, product education and business relationships.",
 
-  authors: [{ name: "Scott Diemer" }],
+  authors: [{ name: siteConfig.name }],
 
   openGraph: {
     ...defaultOpenGraph,
-    title: "Scott Diemer | Pet Industry Professional",
+    title: defaultTitle,
     description:
       "A retailer's perspective. A manufacturer's advantage. Over three decades of hands-on pet industry experience.",
-    url: "https://scottdiemer.com",
+    url: siteConfig.url,
     type: "website",
   },
 
   twitter: {
     ...defaultTwitter,
-    title: "Scott Diemer | Pet Industry Professional",
+    title: defaultTitle,
     description:
       "Independent retail expertise, pet industry experience and business relationships.",
   },

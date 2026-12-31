@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import JsonLd from "@/components/JsonLd";
 import { createArticleSchema } from "@/lib/structured-data";
 import type { Metadata } from "next";
@@ -99,7 +100,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
             <a
-              href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
+              href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md bg-cream px-6 py-3 text-sm font-semibold text-forest hover:bg-white"

@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ArticleMetadata } from "@/types/article";
@@ -14,7 +15,7 @@ export default function ArticleHeader({
   article,
   basePath,
   backLabel,
-  author = "Scott Diemer",
+  author = siteConfig.name,
 }: ArticleHeaderProps) {
   return (
     <header className="bg-forest text-white">

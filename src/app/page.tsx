@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -348,7 +349,7 @@ export default function HomePage() {
             </Link>
 
             <a
-              href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
+              href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"

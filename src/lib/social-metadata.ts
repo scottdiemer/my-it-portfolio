@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import type { ArticleMetadata } from "@/types/article";
 
-export const siteName = "Scott Diemer";
-export const siteUrl = "https://scottdiemer.com";
+import { siteConfig } from "@/lib/site-config";
 
+export const siteName = siteConfig.name;
+export const siteUrl = siteConfig.url;
 export const defaultSocialImage = {
   url: "/images/social/social-preview.jpg",
   width: 1200,
   height: 630,
-  alt: "Scott Diemer - A Retailer's Perspective. A Manufacturer's Advantage.",
+  alt: `${siteConfig.name} - A Retailer's Perspective. A Manufacturer's Advantage.`,
 };
 
 export const defaultOpenGraph = {

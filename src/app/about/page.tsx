@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/social-metadata";
 import Image from "next/image";
 import Link from "next/link";
@@ -339,7 +340,7 @@ export default function AboutPage() {
             </Link>
 
             <a
-              href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
+              href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"

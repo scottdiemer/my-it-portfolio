@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
@@ -142,7 +143,7 @@ export default function InsightsPage() {
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
             <a
-              href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
+              href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md bg-cream px-6 py-3 text-sm font-semibold text-forest hover:bg-white"

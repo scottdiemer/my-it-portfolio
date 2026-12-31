@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import { createPageMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import {
@@ -15,7 +16,7 @@ export const metadata = createPageMetadata({
   description:
     "Connect with Scott Diemer, a Florida-based pet industry professional with 33 years of experience in independent retail, purchasing and consultative sales.",
   path: "/contact/",
-  socialTitle: "Contact Scott Diemer",
+  socialTitle: `Contact ${siteConfig.name}`,
   socialDescription:
     "Connect to discuss professional opportunities, industry relationships and business development.",
 });
@@ -80,14 +81,14 @@ export default function ContactPage() {
               </p>
 
               <a
-                href="mailto:scott@scottdiemer.com"
+                href={`mailto:${siteConfig.email}`}
                 className="mb-6 break-all font-medium text-sage hover:underline"
               >
-                scott@scottdiemer.com
+                {siteConfig.email}
               </a>
 
               <a
-                href="mailto:scott@scottdiemer.com"
+                href={`mailto:${siteConfig.email}`}
                 className="mt-auto inline-flex items-center gap-2 font-semibold text-sage hover:text-forest"
               >
                 Send an Email
@@ -111,7 +112,7 @@ export default function ContactPage() {
               </p>
 
               <a
-                href="https://www.linkedin.com/in/scott-diemer-6b76241b8/"
+                href={siteConfig.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-auto inline-flex items-center gap-2 font-semibold text-sage hover:text-forest"

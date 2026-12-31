@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PortraitImage from "@/components/PortraitImage";
@@ -12,7 +13,7 @@ interface AuthorCardProps {
 
 export default function AuthorCard({
   biography,
-  name = "Scott Diemer",
+  name = siteConfig.name,
   image = "/images/personal/scott-portrait.webp",
   profilePath = "/about/",
   profileLabel = "More About My Background",

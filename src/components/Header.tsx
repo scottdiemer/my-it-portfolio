@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -50,11 +51,11 @@ export default function Header() {
         {/* Branding */}
         <Link href="/" className="group" onClick={() => setMenuOpen(false)}>
           <div className="font-display text-xl font-bold text-forest md:text-2xl">
-            Scott Diemer
+            {siteConfig.name}
           </div>
 
           <div className="text-[9px] font-medium uppercase tracking-[0.18em] text-sage md:text-[10px]">
-            Pet Industry Professional
+            {siteConfig.title}
           </div>
         </Link>
 

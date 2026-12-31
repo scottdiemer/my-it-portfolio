@@ -1,5 +1,6 @@
 import type { ArticleMetadata } from "@/types/article";
 import { siteName, siteUrl, defaultSocialImage } from "@/lib/social-metadata";
+import { siteConfig } from "@/lib/site-config";
 
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -14,10 +15,10 @@ export function createWebsiteSchema() {
         name: siteName,
         url: siteUrl,
         image: `${siteUrl}/images/personal/scott-portrait.webp`,
-        jobTitle: "Pet Industry Professional",
+        jobTitle: siteConfig.title,
         description:
           "Pet industry professional with over three decades of experience in independent retail, purchasing, consultative sales and brand development.",
-        sameAs: ["https://www.linkedin.com/in/scott-diemer-6b76241b8/"],
+        sameAs: [siteConfig.linkedin],
         knowsAbout: [
           "Pet Food",
           "Animal Nutrition",
