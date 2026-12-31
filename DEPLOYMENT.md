@@ -24,6 +24,70 @@ PHP or a database.
 - Umami Analytics
 - Git and GitHub
 
+## Site Configuration and Design Principles
+
+Shared website identity and contact information are maintained in:
+
+```text
+src/lib/site-config.ts
+```
+
+This configuration defines:
+
+- Name.
+- Professional title.
+- Canonical website URL.
+- Email address.
+- LinkedIn profile URL.
+
+Reusable components, article authorship, structured data and social
+media metadata reference this centralized configuration.
+
+### Software Design Principles
+
+The website follows these software design principles:
+
+- Encapsulate What Varies: Separate changeable configuration from
+  presentation and application logic.
+- DRY (Don't Repeat Yourself): Avoid unnecessary duplication of
+  information and application logic.
+- Single Source of Truth (SSOT): Maintain one authoritative source
+  for shared configuration values.
+
+When developing new features or components, reference existing
+configuration values rather than introducing additional hardcoded
+copies.
+
+When a single change requires modifying multiple unrelated files,
+evaluate whether the affected information or logic should be
+centralized.
+
+Avoid unnecessary abstraction. Editorial content, biographies,
+SEO descriptions and contextual image descriptions may contain
+intentional references that are maintained independently.
+
+### Configuration Changes
+
+Changes to shared identity or contact information should be made
+in site-config.ts rather than individual components.
+
+Configuration changes require a new production build and deployment.
+
+Changes to the canonical domain may also require updates to:
+
+- DNS configuration.
+- Nginx virtual hosts and redirects.
+- SSL certificates.
+- Deployment and rollback utilities.
+- Search engine configuration.
+- Other domain-dependent integrations.
+
+Changing the canonical URL in site-config.ts alone does not
+perform a domain migration.
+
+Configuration values are public and must not contain passwords,
+private keys, API secrets or other sensitive information.
+
 ## Git Repository
 
 Repository: scottdiemer/my-it-portfolio
@@ -422,6 +486,24 @@ and Network panels.
 If the problem persists, use the manual rollback utility to restore
 a known working release.
 
+### Shared website information is incorrect
+
+Review:
+
+```text
+src/lib/site-config.ts
+```
+
+Confirm that affected components reference the appropriate
+configuration property.
+
+Check for outdated hardcoded values elsewhere in the source code.
+
+If the incorrect information appears in editorial content,
+update the appropriate article, biography or page description.
+
+Validate the changes locally before rebuilding and deploying.
+
 ### Nginx problems
 
 On the VPS:
@@ -497,8 +579,30 @@ Keep Mailcow maintenance separate from website deployment operations.
 
 ## Documentation History
 
-Initial deployment and recovery infrastructure completed in
-December 2026.
+### December 2026
 
-This document should be updated whenever the production architecture
-or deployment procedures change.
+Initial deployment and recovery infrastructure completed.
+
+### December 31, 2026
+
+- Centralized shared website configuration in src/lib/site-config.ts.
+- Refactored branding, contact information, article authorship,
+  structured data and social media metadata.
+- Updated the LinkedIn profile URL throughout the website.
+- Established Encapsulate What Varies, DRY and Single Source of Truth
+  as guiding software design principles.
+- Corrected a Tailwind CSS class typo in the Footer component.
+- Successfully completed TypeScript validation and local browser testing.
+- Successfully built and deployed all 44 static pages.
+- Passed all automated production health checks.
+- Verified the updated LinkedIn URL on the live homepage.
+
+Configuration refactor commit:
+
+```text
+e45b4dd
+```
+
+This document should be updated whenever the production architecture,
+deployment procedures or significant application architecture
+changes occur.
